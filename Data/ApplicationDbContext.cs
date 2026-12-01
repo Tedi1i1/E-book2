@@ -32,5 +32,29 @@ namespace E_book2.Data
         public DbSet<Review> Reviews { get; set; }
 
         public DbSet<PromoCode> PromoCodes { get; set; }
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Book>()
+                .Property(b => b.Price)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<Order>()
+                .Property(o => o.TotalAmount)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<OrderItem>()
+                .Property(o => o.UnitPrice)
+                .HasPrecision(18, 2);
+
+            modelBuilder.Entity<PromoCode>()
+                .Property(p => p.DiscountPercentage)
+                .HasPrecision(5, 2);
+        }
+
     }
+
 }

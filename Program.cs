@@ -1,6 +1,8 @@
+
 using Microsoft.EntityFrameworkCore;
 using E_book2.Data;
 using E_book2.Repositories;
+using E_book2.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +14,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             "DefaultConnection")));
 
 builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
+
+builder.Services.AddScoped<IBookService, BookService>();
 
 var app = builder.Build();
 
